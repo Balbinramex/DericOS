@@ -1,4 +1,6 @@
-export type IntegrationHealthStatus = "mock" | "connected" | "error";
+export type IntegrationHealthStatus = "mock" | "connected" | "error" | "paused";
+
+export type IntegrationDataSource = "mock" | "supabase" | "json" | "fallback";
 
 export interface BalbinoIntegrationStatus {
   totalImoveis: number;
@@ -8,6 +10,7 @@ export interface BalbinoIntegrationStatus {
   reservasHoje: number;
   reservasFuturas: number;
   healthStatus: IntegrationHealthStatus;
+  source: IntegrationDataSource;
   lastSyncAt: string;
 }
 

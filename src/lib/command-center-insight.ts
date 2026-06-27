@@ -15,6 +15,8 @@ export function getIntegrationSyncMessage(
       return "Falha ao sincronizar — usando fallback";
     case "connected":
       return "Dados sincronizados";
+    case "paused":
+      return "Mock/paused";
   }
 }
 

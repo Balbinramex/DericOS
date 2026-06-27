@@ -1,4 +1,5 @@
 import { BalbinoStatusCard } from "@/components/balbino-status-card";
+import { IntegrationDebugInfo } from "@/components/integration-debug-info";
 import { PerformanceStatusCard } from "@/components/performance-status-card";
 
 export default function IntegrationsPage() {
@@ -17,6 +18,8 @@ export default function IntegrationsPage() {
         <BalbinoStatusCard />
         <PerformanceStatusCard />
       </div>
+
+      <IntegrationDebugInfo />
     </div>
   );
 }

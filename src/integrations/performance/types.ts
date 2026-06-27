@@ -1,4 +1,7 @@
-import type { IntegrationHealthStatus } from "@/integrations/balbino/types";
+import type {
+  IntegrationDataSource,
+  IntegrationHealthStatus,
+} from "@/integrations/balbino/types";
 
 export interface PerformanceStatusPayload {
   sleepHours: number;
@@ -13,4 +16,5 @@ export interface PerformanceStatusPayload {
 
 export interface PerformanceIntegrationStatus extends PerformanceStatusPayload {
   healthStatus: IntegrationHealthStatus;
+  source: IntegrationDataSource;
 }

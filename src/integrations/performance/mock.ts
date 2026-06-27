@@ -1,8 +1,12 @@
-import type { IntegrationHealthStatus } from "@/integrations/balbino/types";
+import type {
+  IntegrationDataSource,
+  IntegrationHealthStatus,
+} from "@/integrations/balbino/types";
 import type { PerformanceIntegrationStatus } from "./types";
 
 export function getPerformanceMockStatus(
   healthStatus: IntegrationHealthStatus = "mock",
+  source: IntegrationDataSource = "mock",
 ): PerformanceIntegrationStatus {
   return {
     sleepHours: 6.4,
@@ -13,6 +17,7 @@ export function getPerformanceMockStatus(
     readiness: 82,
     trainingRecommendation: "Treino moderado recomendado",
     healthStatus,
+    source,
     lastSyncAt: new Date().toISOString(),
   };
 }

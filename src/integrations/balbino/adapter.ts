@@ -76,7 +76,7 @@ export async function getBalbinoIntegrationStatus(): Promise<BalbinoIntegrationS
   const client = getBalbinoSupabaseClient();
 
   if (!client) {
-    return getBalbinoMockStatus("mock");
+    return getBalbinoMockStatus("mock", "mock");
   }
 
   try {
@@ -106,9 +106,10 @@ export async function getBalbinoIntegrationStatus(): Promise<BalbinoIntegrationS
       reservasHoje,
       reservasFuturas,
       healthStatus: "connected",
+      source: "supabase",
       lastSyncAt: new Date().toISOString(),
     };
   } catch {
-    return getBalbinoMockStatus("error");
+    return getBalbinoMockStatus("error", "fallback");
   }
 }

@@ -1,3 +1,4 @@
+import { RealDataChecklist } from "@/components/real-data-checklist";
 import { StatusLocalData } from "@/components/status-local-data";
 import { getBalbinoIntegrationStatus } from "@/integrations/balbino/adapter";
 import { getPerformanceIntegrationStatus } from "@/integrations/performance/adapter";
@@ -6,13 +7,21 @@ import {
   getHealthBadgeClassName,
   getHealthBadgeLabel,
 } from "@/lib/integration-health";
+import {
+  getIntegrationDataModeLabel,
+  getPerformanceDataModeLabel,
+  getRealDataChecklist,
+} from "@/lib/integration-config";
 import { APP_SETTINGS } from "@/lib/mock-data";
+import { PerformancePausedNotice } from "@/components/performance-paused-notice";
 
 export default async function StatusPage() {
   const [balbinoStatus, performanceStatus] = await Promise.all([
     getBalbinoIntegrationStatus(),
     getPerformanceIntegrationStatus(),
   ]);
+
+  const checklist = getRealDataChecklist(balbinoStatus);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -25,6 +34,8 @@ export default async function StatusPage() {
         </p>
       </div>
 
+      <RealDataChecklist items={checklist} />
+
       <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
         <StatusRow label="Versão" value={APP_SETTINGS.version} />
         <StatusRow label="Modo" value={APP_SETTINGS.mode} />
@@ -36,6 +47,11 @@ export default async function StatusPage() {
           title="Balbino OS"
           healthStatus={balbinoStatus.healthStatus}
         />
+        <StatusRow
+          label="Dados"
+          value={getIntegrationDataModeLabel(balbinoStatus.source)}
+        />
+        <StatusRow label="Fonte" value={balbinoStatus.source} />
         <StatusRow
           label="Recursos disponíveis"
           value={String(balbinoStatus.recursosDisponiveis)}
@@ -59,6 +75,14 @@ export default async function StatusPage() {
           title="Performance OS"
           healthStatus={performanceStatus.healthStatus}
         />
+        <div className="border-b border-[var(--color-border)] px-5 py-4">
+          <PerformancePausedNotice />
+        </div>
+        <StatusRow
+          label="Dados"
+          value={getPerformanceDataModeLabel(performanceStatus)}
+        />
+        <StatusRow label="Fonte" value={performanceStatus.source} />
         <StatusRow
           label="Readiness"
           value={String(performanceStatus.readiness)}

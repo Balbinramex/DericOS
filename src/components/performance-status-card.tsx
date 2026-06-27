@@ -1,4 +1,5 @@
 import { IntegrationCard } from "@/components/integration-card";
+import { PerformancePausedNotice } from "@/components/performance-paused-notice";
 import { getPerformanceIntegrationStatus } from "@/integrations/performance/adapter";
 
 export async function PerformanceStatusCard() {
@@ -19,7 +20,8 @@ export async function PerformanceStatusCard() {
       healthStatus={status.healthStatus}
       lastSyncAt={status.lastSyncAt}
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <PerformancePausedNotice />
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {metrics.map((metric) => (
           <div
             key={metric.label}

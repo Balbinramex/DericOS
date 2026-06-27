@@ -15,6 +15,8 @@ function getStatusDotClassName(status: IntegrationHealthStatus): string {
       return "bg-red-500";
     case "mock":
       return "bg-amber-500";
+    case "paused":
+      return "bg-stone-400";
   }
 }
 
